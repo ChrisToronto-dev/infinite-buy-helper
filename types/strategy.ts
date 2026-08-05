@@ -4,21 +4,21 @@ export type OrderSide = "BUY" | "SELL";
 
 export type OrderType = "LOC" | "LIMIT" | "MOC";
 
-export type StrategyMode = "NORMAL" | "REVERSE_WARNING";
+export type StrategyMode = "NORMAL" | "REVERSE";
 
 export type OrderLabel =
   | "FIRST_BUY"
   | "STAR_BUY"
   | "AVG_BUY"
   | "QUARTER_SELL"
-  | "TARGET_SELL";
+  | "TARGET_SELL"
+  | "REVERSE_BUY"
+  | "REVERSE_SELL";
 
 export type StrategyConfig = {
   symbol: SymbolCode;
   splitCount: 40;
   totalCapital: number;
-  preferredSingleOrderAmount: number;
-  maxDailyBuyAmount: number;
   targetProfitRate: number;
   allowFractionalShares: boolean;
   reverseModeEnabled: boolean;
@@ -33,6 +33,8 @@ export type PositionState = {
   cycleId: string;
   cycleStartDate: string;
   calendarDayIndex: number;
+  recentClosingPrices: number[];
+  reverseDayIndex: number;
   updatedAt: string;
 };
 

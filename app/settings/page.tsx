@@ -19,7 +19,7 @@ export default function SettingsPage() {
   if (!ready) {
     return (
       <AppShell>
-        <p className="text-sm text-ink/60">Loading saved data...</p>
+        <p className="text-sm text-ink/60">저장된 데이터를 불러오는 중...</p>
       </AppShell>
     );
   }
@@ -28,9 +28,9 @@ export default function SettingsPage() {
     <AppShell>
       <div className="space-y-5">
         <div>
-          <h2 className="text-2xl font-black">Settings</h2>
+          <h2 className="text-2xl font-black">설정</h2>
           <p className="mt-2 text-sm text-ink/65">
-            Keep the MVP focused on TQQQ, 40 splits, and manual LocalStorage state.
+            TQQQ 40분할 V4.0 기준입니다. 다른 종목의 원금과 섞지 마세요.
           </p>
         </div>
         <SettingsForm

@@ -17,14 +17,13 @@ export default function TradesPage() {
     addTrade,
     updateTrade,
     deleteTrade,
-    recalculatePositionFromTrades,
   } = useInfiniteBuyApp();
   const [editingTrade, setEditingTrade] = useState<TradeExecution | null>(null);
 
   if (!ready) {
     return (
       <AppShell>
-        <p className="text-sm text-ink/60">Loading saved data...</p>
+        <p className="text-sm text-ink/60">저장된 데이터를 불러오는 중...</p>
       </AppShell>
     );
   }
@@ -33,9 +32,9 @@ export default function TradesPage() {
     <AppShell>
       <div className="space-y-5">
         <div>
-          <h2 className="text-2xl font-black">Trade log</h2>
+          <h2 className="text-2xl font-black">거래 기록</h2>
           <p className="mt-2 text-sm text-ink/65">
-            Enter actual fills manually. Recalculate position after editing or deleting historical entries.
+            장 마감 후 실제 체결가와 수량을 입력하세요. 거래를 추가·수정·삭제할 때 T와 잔고가 처음부터 자동 재계산됩니다.
           </p>
         </div>
 
@@ -47,10 +46,6 @@ export default function TradesPage() {
           onCancelEdit={() => setEditingTrade(null)}
           onUpdate={updateTrade}
         />
-
-        <button className="w-full rounded-md bg-steel px-4 py-3 font-bold text-white" onClick={recalculatePositionFromTrades} type="button">
-          Recalculate position
-        </button>
 
         <TradeHistory onDelete={deleteTrade} onEdit={setEditingTrade} trades={trades} />
         <Disclaimer />

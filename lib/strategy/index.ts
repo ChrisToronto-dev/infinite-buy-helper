@@ -7,3 +7,5 @@ export { defaultStrategyConfig, createDefaultPositionState } from "./defaults";
 export { generateDailyOrders } from "./generateDailyOrders";
 export { updatePositionAfterExecutions } from "./updatePositionAfterExecutions";
 export { updateTValueAfterDailyResult } from "./updateTValueAfterDailyResult";
+export { calculateTValueFromTrades } from "./calculateTValueFromTrades";
+export { calculateReverseBuyAmount, calculateReverseSellQuantity, calculateReverseStarPrice, shouldReturnToNormalMode } from "./reverseMode";

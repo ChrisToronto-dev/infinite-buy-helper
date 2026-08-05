@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Infinite Buy Helper",
-  description: "Manual TQQQ 40-split order calculator",
+  title: "무한매수 V4.0 도우미",
+  description: "TQQQ 40분할 수동 주문 계산기",
 };
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ko">
       <body>{children}</body>
     </html>
   );

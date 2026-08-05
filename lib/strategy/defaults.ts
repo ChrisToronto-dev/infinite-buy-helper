@@ -5,11 +5,9 @@ export const defaultStrategyConfig: StrategyConfig = {
   symbol: "TQQQ",
   splitCount: 40,
   totalCapital: 8000,
-  preferredSingleOrderAmount: 100,
-  maxDailyBuyAmount: 200,
   targetProfitRate: 0.15,
-  allowFractionalShares: false,
-  reverseModeEnabled: false,
+  allowFractionalShares: true,
+  reverseModeEnabled: true,
 };
 
 export function createDefaultPositionState(date = todayIso()): PositionState {
@@ -22,6 +20,8 @@ export function createDefaultPositionState(date = todayIso()): PositionState {
     cycleId: "cycle-1",
     cycleStartDate: date,
     calendarDayIndex: 1,
+    recentClosingPrices: [],
+    reverseDayIndex: 0,
     updatedAt: date,
   };
 }

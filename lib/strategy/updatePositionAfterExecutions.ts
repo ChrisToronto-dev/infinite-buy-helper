@@ -38,7 +38,7 @@ export function updatePositionAfterExecutions(
     cashBalance: roundTo(Math.max(0, cashBalance)),
     shares: roundTo(shares, 4),
     averagePrice: roundTo(averagePrice),
-    mode: previousPosition.tValue > 39 ? "REVERSE_WARNING" : "NORMAL",
+    mode: previousPosition.mode,
     calendarDayIndex: calculateCalendarDayIndex(previousPosition.cycleStartDate, today),
     updatedAt: today,
   };

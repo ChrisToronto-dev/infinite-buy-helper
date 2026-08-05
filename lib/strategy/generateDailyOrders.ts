@@ -6,6 +6,7 @@ import { calculateOrderQuantity } from "./calculateOrderQuantity";
 import { calculateStarPercent } from "./calculateStarPercent";
 import { calculateStarPrice } from "./calculateStarPrice";
 import { calculateTargetSellPrice } from "./calculateTargetSellPrice";
+import { calculateReverseBuyAmount, calculateReverseSellQuantity, calculateReverseStarPrice } from "./reverseMode";
 
 type BuildOrderInput = {
   date: string;
@@ -57,8 +58,31 @@ export function generateDailyOrders(
 ): DailyOrder[] {
   const date = todayIso();
 
-  if (position.tValue > 39 || config.splitCount - position.tValue <= 0) {
-    return [];
+  if (position.mode === "REVERSE" || position.tValue > 39) {
+    const reverseStarPrice = calculateReverseStarPrice(position.recentClosingPrices);
+    const sellQuantity = calculateReverseSellQuantity(position.shares);
+    const orders: DailyOrder[] = [];
+
+    if (sellQuantity > 0 && (position.reverseDayIndex <= 1 || reverseStarPrice > 0)) {
+      orders.push(buildOrder({
+        date, config, position, side: "SELL",
+        orderType: position.reverseDayIndex <= 1 ? "MOC" : "LOC",
+        label: "REVERSE_SELL",
+        limitPrice: position.reverseDayIndex <= 1 ? null : reverseStarPrice || null,
+        targetAmount: null,
+        quantity: sellQuantity,
+      }));
+    }
+
+    if (position.reverseDayIndex > 1 && reverseStarPrice > 0 && position.cashBalance > 0) {
+      orders.push(buildOrder({
+        date, config, position, side: "BUY", orderType: "LOC",
+        label: "REVERSE_BUY", limitPrice: reverseStarPrice,
+        targetAmount: calculateReverseBuyAmount(position.cashBalance),
+      }));
+    }
+
+    return orders;
   }
 
   const rawOneBuyAmount = config.splitCount - position.tValue > 0
@@ -103,7 +127,7 @@ export function generateDailyOrders(
         side: "BUY",
         orderType: "LOC",
         label: "STAR_BUY",
-        limitPrice: starPrice,
+        limitPrice: Math.max(0, starPrice - 0.01),
         targetAmount: rawOneBuyAmount / 2,
       }),
       buildOrder({
@@ -126,15 +150,15 @@ export function generateDailyOrders(
         side: "BUY",
         orderType: "LOC",
         label: "STAR_BUY",
-        limitPrice: starPrice,
+        limitPrice: Math.max(0, starPrice - 0.01),
         targetAmount: oneBuyAmount,
       }),
     );
   }
 
   if (position.shares > 0) {
-    const quarterSellQuantity = Math.floor(position.shares / 4);
-    const targetSellQuantity = position.shares - quarterSellQuantity;
+    const quarterSellQuantity = roundTo(position.shares / 4, 4);
+    const targetSellQuantity = roundTo(position.shares - quarterSellQuantity, 4);
 
     if (quarterSellQuantity > 0) {
       orders.push(

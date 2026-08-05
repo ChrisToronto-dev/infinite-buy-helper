@@ -33,7 +33,8 @@ export function loadStrategyConfig(): StrategyConfig {
     ...readJson<Partial<StrategyConfig>>(STORAGE_KEYS.strategyConfig, {}),
     symbol: "TQQQ",
     splitCount: 40,
-    reverseModeEnabled: false,
+    allowFractionalShares: true,
+    reverseModeEnabled: true,
   };
 }
 
@@ -49,7 +50,9 @@ export function loadPositionState(): PositionState {
 
   return {
     ...merged,
-    mode: merged.tValue > 39 ? "REVERSE_WARNING" : "NORMAL",
+    mode: merged.mode === "REVERSE" || (saved.mode as string) === "REVERSE_WARNING" ? "REVERSE" : "NORMAL",
+    recentClosingPrices: Array.isArray(merged.recentClosingPrices) ? merged.recentClosingPrices.slice(-5) : [],
+    reverseDayIndex: merged.mode === "REVERSE" || (saved.mode as string) === "REVERSE_WARNING" ? Math.max(1, merged.reverseDayIndex || 1) : 0,
     calendarDayIndex: calculateCalendarDayIndex(merged.cycleStartDate, today),
     updatedAt: today,
   };

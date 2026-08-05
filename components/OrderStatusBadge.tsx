@@ -8,9 +8,10 @@ const styles: Record<DailyOrder["status"], string> = {
 };
 
 export function OrderStatusBadge({ status }: { status: DailyOrder["status"] }) {
+  const labels = { PLANNED: "예정", FILLED: "체결", PARTIAL: "부분 체결", CANCELLED: "취소" };
   return (
     <span className={`rounded-full px-2 py-1 text-xs font-bold ${styles[status]}`}>
-      {status}
+      {labels[status]}
     </span>
   );
 }

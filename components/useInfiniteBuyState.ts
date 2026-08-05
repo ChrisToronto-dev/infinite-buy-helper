@@ -52,7 +52,7 @@ export function useInfiniteBuyState() {
     const today = todayIso();
     const normalized = {
       ...nextPosition,
-      mode: nextPosition.tValue > 39 ? "REVERSE_WARNING" as const : "NORMAL" as const,
+      mode: nextPosition.tValue > 39 ? "REVERSE" as const : "NORMAL" as const,
       calendarDayIndex: calculateCalendarDayIndex(nextPosition.cycleStartDate, today),
       updatedAt: today,
     };
@@ -81,7 +81,7 @@ export function useInfiniteBuyState() {
     persistPosition({
       ...position,
       tValue,
-      mode: tValue > 39 ? "REVERSE_WARNING" : "NORMAL",
+      mode: tValue > 39 ? "REVERSE" : "NORMAL",
     });
 
     const stamped = generatedOrders.map((order) => ({
